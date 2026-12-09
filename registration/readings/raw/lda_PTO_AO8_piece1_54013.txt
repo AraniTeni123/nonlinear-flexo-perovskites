@@ -1,0 +1,39 @@
+(base) [marani@cml ~]$ tail -n 70 /scratch/marani/perovskite-twist/22_flexo/ox/PTO/wall/AO8/job_54013.log
+== 11-28 17:42 p2 wall PTO AO8 on node1.sscu.iisc.ac.in, job 54013, 24 MPI x -nk 4, max_seconds 167400
+   md5: ox_wallx aa9467e14552, p2_full de608864b9c4, readings 99fef3a77c0a, oxide_ctx 6c3aae05a283, oxides 32cb8bc28842, build 63e9bc45dbf8, analysis ea913eb3186d, resume 550ed98cefa1, amend2 aba78986e17c, amendment_2 26d6c767fcbe, amendment_3 9f70a38ebedc, template 3c9f6613b0de, frames_meta cf2b1a19a4e3
+built PTO AO8: 80 atoms (Pb Ti O O O ...), a 3.879 A, N 16, walls at x = 0.0 and 8.0 a; symmetry mismatch 7.1e-15 A; closest pair 1.813 A; p at domain centres +1.000000 -1.000000; input md5 8ae775a1b6d1
+   relax.in: trust_radius_min = 1.0d-7 bohr added
+== 11-28 17:43 pw.x -i relax.in > relax.out.1
+   pw.x estimates 37.93 GB in total (requested 64 GB); number of k points=    25; 8 Sym. Ops., with inversion, found ( 4 have fractional translation)
+== 11-30 16:13 pw.x exit 0; 47 SCF cycles in this piece; PWSCF        :   1d20h20m CPU   1d22h30m WALL
+   stopped cleanly (time limit or stop file): resubmit this script (p2_full_submit.sh wall MAT WALL) to continue
+# PROVENANCE {"date": "2026-11-30T16:13:39", "host": "node1.sscu.iisc.ac.in", "script": "/scratch/marani/perovskite-twist/22_flexo/ox/ox_wallx.py", "script_md5": "aa9467e14552", "argv": "--mat PTO analyze --wall AO8 --run /scratch/marani/perovskite-twist/22_flexo/ox/PTO/wall/AO8 --constants /scratch/marani/perovskite-twist/22_flexo/ox/PTO/wall_constants.json --frame-out /scratch/marani/perovskite-twist/22_flexo/ox/PTO/frames/N08_Z0_g+1.30e-03/scf.out", "model": null, "model_md5": null, "pbs_job": "54013.cml.sscu.iisc.ac.in", "mat": "PTO", "constants_md5": "4bef39a77648", "amendment_md5": ["8ec9494afc68", "26d6c767fcbe", "9f70a38ebedc"]}
+PbTiO3 AO 8+8 wall, a = 3.879 A; bulk prediction frozen 2026-11-27 06:56:05: Delta_E +0.1816 V (band +0.1544 to +0.2089), f44 -0.3951 V (null -0.5767); amendments 1-3 of test E in force
+== AO8: 47 ionic steps in 1 piece(s), converged False, max |F| 2.08e-03 eV/A
+   offset +0.039501 A (last steps +0.038277, +0.038950, +0.039171, +0.039501); P0 0.5574 C/m^2; f_eff -0.3783 V; f_dom -1.1521 V (N=8 -1.0652); Delta_E +0.1978 V; soft-mode baseline +0.2193 V
+   mass weights: f_eff -2.5987 V, bookkeeping -2.6052 V; domain pattern [0.17131, 0.07775, -0.10013, -0.04896, -0.09997] (spread 4.0e-04 A)
+   pw.x: 8 Sym. Ops., with inversion, found ( 4 have fractional translation); symmetry mismatch (A) C2z 7.1e-15, glide 7.1e-15, Mz 0.0e+00; max |P_x|,|P_z| 1.78e-03 C/m^2
+   R0 checks:
+    converged: FAIL
+    every atom near its ideal site at every step, A (amendment 2: catches frame or image errors): 0.193 <= 0.5 -> PASS
+    offset stable (last two steps, A): 0.00033 <= 0.0001 -> FAIL
+    domains saturated (rel.): 0.0025 <= 0.01 -> PASS
+    symmetry C2z kept, A (pw.x enforces it): 7.12e-15 <= 1e-05 -> PASS
+    symmetry glide kept, A (pw.x enforces it): 7.12e-15 <= 1e-05 -> PASS
+    symmetry Mz kept, A (pw.x enforces it): 0 <= 1e-05 -> PASS
+    same DFT setup as the dense frames: PASS
+   R0 -> NOT VALID (not read)
+READING R1/R1q/R5 (AO8): WAITING (not converged)
+wrote /scratch/marani/perovskite-twist/22_flexo/ox/PTO/wall/AO8/wall_readings_0.json
+PTO: frozen prediction /scratch/marani/perovskite-twist/22_flexo/ox/PTO/wall_constants.json (md5 4bef39a77648, written 2026-11-27 06:56:05): Delta_E +0.1816 V, offset 0.04128 A (null 0.06026 A)
+   AO6: wall_readings_0.json; R0 VALID; Delta_E +0.1836 V (1.01 x the prediction), f_eff -0.3946 V, offset 0.04136 A
+   BO6: no readings yet
+   AO8: wall_readings_0.json; not readable yet (not converged; R0 False)
+   BO8: no readings yet
+READING W1/W1q: WAITING (needs AO8 and BO8 with R0 passed)
+READING W3 AO: WAITING (AO6 and AO8 with R0 passed)
+READING W3 BO: WAITING (BO6 and BO8 with R0 passed)
+READING W4: WAITING
+READING W5 (reported) AO6: f_eff -0.3946 V against Ref. DS22's AO wall -0.395 V (difference +0.0004 V); offset 0.04136 A (predicted 0.04128, null 0.06026)
+== 11-30 16:13 p2 wall PTO AO8 job done; results in /scratch/marani/perovskite-twist/results/2026-11-26_ox/PTO/wall_AO8_54013
+(base) [marani@cml ~]$ 

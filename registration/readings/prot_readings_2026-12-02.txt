@@ -1,0 +1,43 @@
+Verbatim cluster output, recorded 11:21 IST 2 Dec 2026 (grep of prot_worker_*.log for READING ROT / READING FS / CHECK FS1 / READING M / CHECK CM)
+READING ROT (KNO_PBEsol_main, PBEsol, a = 3.9846 A, x = 1): transverse optical eigenvalues -4.167, +3.610, +4.918, +14.185 eV/A^2 (frequencies -169, +183, +248, +488 cm^-1, imaginary as negative); lowest -4.167 against tau 0.050 (mode: A -0.19, B -1.00, O1 +0.35, O2 +0.33, O3 +0.51) -> THE DOMAINS WOULD ROTATE: a no-symmetry wall run cannot test the Ising premise in this cell
+READING ROT (PTO_PBEsol_main, PBEsol, a = 3.9180 A, x = 1): transverse optical eigenvalues -0.562, +3.714, +5.062, +14.148 eV/A^2 (frequencies -66, +135, +252, +488 cm^-1, imaginary as negative); lowest -0.562 against tau 0.050 (mode: A +1.00, B +0.86, O1 -0.67, O2 -0.70, O3 -0.49) -> THE DOMAINS WOULD ROTATE: a no-symmetry wall run cannot test the Ising premise in this cell
+   CHECK FS1: PASS (the cell of 7 relaxed background(s) is PTO_PBEsol_main's S100 cell to 0e+00 A: 3.881824 x 4.041613 x 3.881824 A, eps_par +0.03156, eps_perp -0.00922, c/a 1.0412)
+READING ROT (PTO_PBEsol_fs, PBEsol, strained cell 3.8818 x 4.0416 x 3.8818 A, c/a 1.0412, x = 1): transverse optical eigenvalues +0.941, +3.966, +6.444, +14.844 eV/A^2 (frequencies +74, +172, +269, +499 cm^-1, imaginary as negative); lowest +0.941 against tau 0.050 (mode: A +1.00, B +0.51, O1 -0.64, O2 -0.54, O3 -0.33) -> THE POLAR STATE RESISTS ROTATION: a no-symmetry wall run can test the Ising premise
+   READING FS (reported): P0' 0.8311 against the clamped P0 0.5955 C/m^2 (+39.6%); Delta(f_e/C44) at P0 = 0.5955 C/m^2: fixed strain 12.1075 (fit), clamped 10.0226 (F) mV/GPa -> +20.8%; at P0' = 0.8311 C/m^2: fixed strain 15.3977 (F), clamped 14.5049 (X130-X145) mV/GPa -> +6.2%; unit and mass weights agree to 3.1e-17 V/GPa; C44 at Z0 91.96 (clamped 99.16), at F 93.85 (clamped 100.03) GPa; soft-mode overlap |e.e'| 0.9514
+   CHECK CM1 modulus, two routes: PASS (stress route with the pre-stress term 94.43 (P = 0), 93.64 GPa (P0) against the frames' C44(k->0) 94.30, 93.95: +0.1%, -0.3%; limit 3%; raw stress route 94.43, 91.94, pre-stress term (s_xx - s_yy)/2 +0.00, +1.70 GPa)
+   CHECK CM2 no internal strain at Z0: PASS (largest |F_x| under shear 0.0e+00 eV/A; limit 1e-3)
+   CHECK CM3 linearity: PASS (gamma +-0.02 against +-0.01 at P0: +0.06%; limit 2%)
+   READING M (reported): C44 clamped ions (stress route) 94.43 GPa (P = 0), 91.94 GPa (P0); internal strain |B| 1.690 eV/A at P0; relaxed at P0: s_LO 0.7% (with the depolarizing term), TO: rotation-unstable (smallest transverse eigenvalue -4.167 eV/A^2), no bulk relaxed value; stress level b_m = max(5%, s_LO + 2%) = 5.0% -> R1m USES IT (in place of 15%)
+   CHECK CM1 modulus, two routes: PASS (stress route with the pre-stress term 102.33 (P = 0), 101.90 GPa (P0) against the frames' C44(k->0) 102.20, 101.98: +0.1%, -0.1%; limit 3%; raw stress route 102.33, 100.09, pre-stress term (s_xx - s_yy)/2 +0.00, +1.81 GPa)
+   CHECK CM2 no internal strain at Z0: PASS (largest |F_x| under shear 0.0e+00 eV/A; limit 1e-3)
+   CHECK CM3 linearity: PASS (gamma +-0.02 against +-0.01 at P0: +0.07%; limit 2%)
+   READING M (reported): C44 clamped ions (stress route) 102.33 GPa (P = 0), 100.09 GPa (P0); internal strain |B| 3.111 eV/A at P0; relaxed at P0: s_LO 4.1% (with the depolarizing term), TO: rotation-unstable (smallest transverse eigenvalue -0.562 eV/A^2), no bulk relaxed value; stress level b_m = max(5%, s_LO + 2%) = 6.1% -> R1m USES IT (in place of 15%)
+READING ROT (BTO_PBEsol_main, PBEsol, a = 3.9840 A, x = 1): transverse optical eigenvalues -3.357, +4.826, +8.001, +13.630 eV/A^2 (frequencies -178, +174, +286, +463 cm^-1, imaginary as negative); lowest -3.357 against tau 0.050 (mode: A +0.22, B +1.00, O1 -0.26, O2 -0.25, O3 -0.72) -> THE DOMAINS WOULD ROTATE: a no-symmetry wall run cannot test the Ising premise in this cell
+(Block order: the first CM/M block is KNO_PBEsol_main (its B2 C44(k->0) 94.3/93.9 GPa, recorded 19:03 IST 1 Dec 2026), the second PTO_PBEsol_main.)
+
+Verbatim cluster output, recorded 19:09 IST 2 Dec 2026 (tail -n 25 of 22_flexo/ox/PTO/wall/AO8/job_54089.log: the LDA PbTiO3 AO8 wall, continuation in chain job 54089)
+    every atom near its ideal site at every step, A (amendment 2: catches frame or image errors): 0.193 <= 0.5 -> PASS
+    offset stable (last two steps, A): 4.73e-06 <= 0.0001 -> PASS
+    domains saturated (rel.): 0.000459 <= 0.01 -> PASS
+    symmetry C2z kept, A (pw.x enforces it): 1e-10 <= 1e-05 -> PASS
+    symmetry glide kept, A (pw.x enforces it): 1e-10 <= 1e-05 -> PASS
+    symmetry Mz kept, A (pw.x enforces it): 0 <= 1e-05 -> PASS
+    R0b: offset change still to come (conjugate-gradient solve), A (amendment 2): 4.05e-05 <= 0.0001 -> PASS
+    same DFT setup as the dense frames: PASS
+   R0 -> VALID
+READING R1 (AO8): Delta_E (AO 8+8) +0.1815 V, 1.00 x the prediction +0.1816 V (null 0) -> NONLINEAR COUPLING CONFIRMED
+READING R1q (AO8): +0.1815 V against +0.1544 to +0.2089 V -> AGREES WITH THE BULK PREDICTION
+READING R5 (reported, AO8): f44_eff (AO 8+8) -0.3945 V against Ref. DS22's AO wall -0.395 V (unit weights): difference +0.0005 V; offset 0.04129 A (predicted 0.04128, null 0.06026 A)
+wrote /scratch/marani/perovskite-twist/22_flexo/ox/PTO/wall/AO8/wall_readings_1.json
+PTO: frozen prediction /scratch/marani/perovskite-twist/22_flexo/ox/PTO/wall_constants.json (md5 4bef39a77648, written 2026-11-27 06:56:05): Delta_E +0.1816 V, offset 0.04128 A (null 0.06026 A)
+   AO6: wall_readings_0.json; R0 VALID; Delta_E +0.1836 V (1.01 x the prediction), f_eff -0.3946 V, offset 0.04136 A
+   BO6: no readings yet
+   AO8: wall_readings_1.json; R0 VALID; Delta_E +0.1815 V (1.00 x the prediction), f_eff -0.3945 V, offset 0.04129 A
+   BO8: wall_readings_0.json; not readable yet (not converged; R0 False)
+READING W1/W1q: WAITING (needs AO8 and BO8 with R0 passed)
+READING W3 AO: |f_eff(6+6) - f_eff(8+8)| 0.0001 V <= 0.0261 V -> PASS
+READING W3 BO: WAITING (BO6 and BO8 with R0 passed)
+READING W4: WAITING
+READING W5 (reported) AO6: f_eff -0.3946 V against Ref. DS22's AO wall -0.395 V (difference +0.0004 V); offset 0.04136 A (predicted 0.04128, null 0.06026)
+READING W5 (reported) AO8: f_eff -0.3945 V against Ref. DS22's AO wall -0.395 V (difference +0.0005 V); offset 0.04129 A (predicted 0.04128, null 0.06026)
+== 12-02 14:04 p2 wall PTO AO8 job done; results in /scratch/marani/perovskite-twist/results/2026-11-26_ox/PTO/wall_AO8_54089

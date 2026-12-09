@@ -1,0 +1,48 @@
+(base) [marani@cml ox]$ cd /scratch/marani/perovskite-twist && grep -a "^CHECK" 22_flexo/ox/p2_split_53994.log; sed -n '/== the split/,$p' results/2026-11-26_ox/split_53994/split_analysis.txt; tail -n 3 22_flexo/ox/p2_worker_53993.log; grep -a -E "relaxed|regression|frames: |STOP|Error|Traceback" 22_flexo/ox/p2_worker_53993_lowP_KNO.txt | tail -n 10
+CHECK G1 BaTiO3: f_e on 4 backgrounds from dense N = 8 frames (direct720, direct720m) on the stored pattern; largest difference from the stored couplings 0.0e+00 V, from the published values 4.2e-05 V -> PASS
+CHECK G2 BaTiO3: the split adds up in unit and mass weights (largest residual 2.2e-16 V); sum of the slope changes = -Delta C44 (5.5e-14 GPa); mass-centre shift equals the stored c_com (0.0e+00) -> PASS
+CHECK G3 BaTiO3: backgrounds at x = 0, 0.5, 0.75, 1 (largest |P/P0 - x| 0.0e+00) -> PASS
+CHECK G1 KNbO3: f_e on 4 backgrounds from ox/KNO/frames on the relaxed backgrounds Z0, H, Q, F; largest difference from the stored couplings 0.0e+00 V -> PASS
+CHECK G2 KNbO3: the split adds up in unit and mass weights (largest residual 1.1e-16 V); sum of the slope changes = -Delta C44 (4.6e-14 GPa); mass-centre shift equals the stored c_com (0.0e+00) -> PASS
+CHECK G3 KNbO3: backgrounds at x = 0, 0.5, 0.75, 1 (largest |P/P0 - x| 0.0e+00) -> PASS
+CHECK G1 PbTiO3: f_e on 4 backgrounds from ox/PTO/frames on the relaxed backgrounds Z0, H, Q, F; largest difference from the stored couplings 0.0e+00 V -> PASS
+CHECK G2 PbTiO3: the split adds up in unit and mass weights (largest residual 2.2e-16 V); sum of the slope changes = -Delta C44 (6.3e-14 GPa); mass-centre shift equals the stored c_com (0.0e+00) -> PASS
+CHECK G3 PbTiO3: backgrounds at x = 0, 0.5, 0.75, 1 (largest |P/P0 - x| 0.0e+00) -> PASS
+== the split of Delta f_e(x) (V); A, B and cage are the same in unit and mass weights, the acoustic part is not
+   material  x      Delta f_e(unit)  A        B        cage     acoustic(unit)  acoustic(mass)  Delta f_e(mass)  d_A (A)   d_B (A)
+   BaTiO3    0.00   +0.0000          -0.0000  -0.0000  -0.0000  +0.0000         +0.0000         +0.0000          +0.0000   +0.0000
+   BaTiO3    0.50   +0.2441          -0.0063  +0.2173  +0.0216  +0.0115         +0.0184         +0.2510          +0.0216   +0.0586
+   BaTiO3    0.75   +0.4737          -0.0123  +0.4214  +0.0411  +0.0236         +0.0376         +0.4878          +0.0383   +0.0867
+   BaTiO3    1.00   +0.7118          -0.0185  +0.6328  +0.0601  +0.0375         +0.0598         +0.7341          +0.0597   +0.1138
+   BaTiO3    small x: Delta f_e = +1.0311 x^2 -0.3205 x^4 (x^2 parts: A -0.0267, B +0.9177, cage +0.0920); d_B = 0.1180 x -0.0042 x^3 A; kappa 74.03 V/A^2, kappa_BO 72.49 V/A^2
+   KNbO3     0.00   +0.0000          -0.0000  -0.0000  -0.0000  +0.0000         +0.0000         +0.0000          +0.0000   +0.0000
+   KNbO3     0.50   +0.1616          -0.0006  +0.1642  -0.0002  -0.0018         -0.0038         +0.1596          +0.0239   +0.0425
+   KNbO3     0.75   +0.3385          -0.0010  +0.3443  -0.0005  -0.0043         -0.0089         +0.3338          +0.0373   +0.0636
+   KNbO3     1.00   +0.5503          -0.0014  +0.5599  -0.0008  -0.0075         -0.0158         +0.5420          +0.0523   +0.0845
+   KNbO3     small x: Delta f_e = +0.6719 x^2 -0.1219 x^4 (x^2 parts: A -0.0026, B +0.6830, cage -0.0010); d_B = 0.0851 x -0.0005 x^3 A; kappa 92.87 V/A^2, kappa_BO 94.26 V/A^2
+   PbTiO3    0.00   +0.0000          -0.0000  -0.0000  -0.0000  +0.0000         +0.0000         +0.0000          +0.0000   +0.0000
+   PbTiO3    0.50   +0.3136          +0.0582  +0.2719  -0.0058  -0.0107         -0.0232         +0.3011          +0.1233   +0.0825
+   PbTiO3    0.75   +0.6101          +0.1354  +0.5089  -0.0104  -0.0239         -0.0519         +0.5821          +0.1883   +0.1219
+   PbTiO3    1.00   +0.9298          +0.2448  +0.7409  -0.0146  -0.0414         -0.0900         +0.8812          +0.2540   +0.1607
+   PbTiO3    small x: Delta f_e = +1.3144 x^2 -0.3862 x^4 (x^2 parts: A +0.2329, B +1.1493, cage -0.0244); d_B = 0.1658 x -0.0052 x^3 A; kappa 47.82 V/A^2, kappa_BO 40.93 V/A^2
+
+READING S1 (BaTiO3): Delta f_e(P0) +0.7118 V = A -3% + B +89% + cage +8% + acoustic +5% (unit weights; mass weights +8%) -> A SITE MINOR
+READING S1 (KNbO3): Delta f_e(P0) +0.5503 V = A -0% + B +102% + cage -0% + acoustic -1% (unit weights; mass weights -3%) -> A SITE MINOR
+READING S1 (PbTiO3): Delta f_e(P0) +0.9298 V = A +26% + B +80% + cage -2% + acoustic -4% (unit weights; mass weights -10%) -> A SITE CONTRIBUTES
+READING S2: kappa (coupling change per unit Ti off-centring squared, small P) PbTiO3 47.82 against BaTiO3 74.03 V/A^2: ratio 0.65 (expected about 0.38) -> PARTLY WEAKER
+READING S3: kappa_BO (B site and cage only) PbTiO3 40.93 against BaTiO3 72.49 V/A^2: ratio 0.56 -> THE Ti-O CAGE ITSELF RESPONDS LESS
+READING S4 (reported): KNbO3 against BaTiO3 (Nb against Ti): kappa 92.87 against 74.03 (ratio 1.25), kappa_BO ratio 1.30; d_A/d_B at P0: BaTiO3 0.52 (cubic soft mode 0.52), KNbO3 0.62, PbTiO3 1.58 (cubic soft mode 0.77)
+
+== written: /scratch/marani/perovskite-twist/results/2026-11-26_ox/split_53994/split_results.json
+== 11-27 21:14 p2_worker on node3.sscu.iisc.ac.in, job 53993; tasks in order: lowP:KNO lowP:PTO hiP:KNO hiP:PTO
+   md5: p2_worker 1c85a111f9b4, p2_lowP d7eb2b8329e3, p2_hiP d9d4a8fa2004
+== 11-27 21:14 task lowP:KNO: p2_lowP.pbs with MAT=KNO (all its output in /scratch/marani/perovskite-twist/22_flexo/ox/p2_worker_53993_lowP_KNO.txt; its log in ox/KNO)
+== 11-27 21:24 KNO X012 (x = 0.12) relaxed
+== 11-27 21:32 KNO X025 (x = 0.25) relaxed
+== 11-27 21:40 KNO X037 (x = 0.37) relaxed
+regression N08_P0_g+4.00e-04: identical (76 lines)
+regression N08_Ps_g+4.00e-04: identical (76 lines)
+regression N08_Ps_g+1.30e-03: same text, 2 of 76 lines differ in printed numbers by at most 1.0e-10 A (one unit in the last printed digit; limit 1e-06 A); first: line 37
+regression N08_Ps050_g+9.00e-04: identical (76 lines)
+regression N08_Ps075_g+6.50e-04: identical (76 lines)
+(base) [marani@cml perovskite-twist]$ 

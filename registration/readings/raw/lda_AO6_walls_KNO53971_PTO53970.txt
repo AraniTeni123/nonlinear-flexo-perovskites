@@ -1,0 +1,84 @@
+(base) [marani@cml prot]$ qstat -u marani; for f in /scratch/marani/perovskite-twist/22_flexo/ox/KNO/wall/AO6/job_*.log /scratch/marani/perovskite-twist/22_flexo/ox/PTO/wall/AO6/job_*.log; do echo "== $f"; tail -n 40 $f; done
+== /scratch/marani/perovskite-twist/22_flexo/ox/KNO/wall/AO6/job_53971.log
+   relax.in: trust_radius_min = 1.0d-7 bohr added
+== 11-27 14:21 pw.x -i relax.in > relax.out.1
+   pw.x estimates 23.74 GB in total (requested 48 GB); number of k points=    25; 8 Sym. Ops., with inversion, found ( 4 have fractional translation)
+== 11-28 09:00 pw.x exit 0; 49 SCF cycles in this piece; PWSCF        :     17h46m CPU     18h38m WALL
+   converged: bfgs converged in  49 scf cycles and  48 bfgs steps
+   wavefunction files removed (positions, density and history kept)
+   R0b AO6 relax.out.1: reference SCF at the converged structure
+== 11-28 09:00 pw.x -i r0b_1_ref.in > r0b_1_ref.out (R0b, amendment 2)
+== 11-28 09:36 pw.x exit 0; PWSCF        :  35m 7.14s CPU  36m32.88s WALL
+   R0b AO6 relax.out.1: probe 1 (max displacement 2e-04 A); offset change so far - A
+== 11-28 09:36 pw.x -i r0b_1_p1.in > r0b_1_p1.out (R0b, amendment 2)
+== 11-28 10:14 pw.x exit 0; PWSCF        :  35m58.55s CPU  37m21.40s WALL
+   R0b AO6 relax.out.1: probe 2 (max displacement 2e-04 A); offset change so far +1.20e-06 A
+== 11-28 10:14 pw.x -i r0b_1_p2.in > r0b_1_p2.out (R0b, amendment 2)
+== 11-28 10:51 pw.x exit 0; PWSCF        :  36m 6.57s CPU  37m32.96s WALL
+   R0b AO6 relax.out.1: offset change still to come +2.05e-06 A (limit 1e-04) by probe: +1.20e-06, +2.05e-06; curvatures 12.2, 12.6 eV/A^2; largest atom move 3.42e-06 A; solve converged in 2 probes (last change 8.5e-07 A) -> PASS
+   R0b of relax.out.1: PASS
+# PROVENANCE {"date": "2026-11-28T10:51:53", "host": "node8.sscu.iisc.ac.in", "script": "/scratch/marani/perovskite-twist/22_flexo/ox/ox_wall.py", "script_md5": "7f0fa964832f", "argv": "--mat KNO analyze --run /scratch/marani/perovskite-twist/22_flexo/ox/KNO/wall/AO6 --constants /scratch/marani/perovskite-twist/22_flexo/ox/KNO/wall_constants.json --frame-out /scratch/marani/perovskite-twist/22_flexo/ox/KNO/frames/N08_Z0_g+1.30e-03/scf.out", "model": null, "model_md5": null, "pbs_job": "53971.cml.sscu.iisc.ac.in", "mat": "KNO", "constants_md5": "68e8aec17c7e", "amendment_md5": ["8ec9494afc68", "26d6c767fcbe", "9f70a38ebedc"]}
+KNbO3 AO 6+6 wall, a = 3.947 A; bulk prediction frozen 2026-11-27 06:19:17: Delta_E +0.1121 V (band +0.0953 to +0.1289), f44 -0.6474 V (null -0.7594); amendments 1-3 of test E in force
+== AO6: 48 ionic steps in 1 piece(s), converged True, max |F| 3.57e-05 eV/A
+   offset +0.029570 A (last steps +0.029577, +0.029573, +0.029573, +0.029570); P0 0.2177 C/m^2; f_eff -0.6520 V; f_dom -1.5137 V (N=8 -1.3978); Delta_E +0.1048 V; soft-mode baseline +0.1271 V
+   mass weights: f_eff -1.8706 V, bookkeeping -1.8671 V; domain pattern [0.02487, 0.05702, -0.03025, -0.02163, -0.03001] (spread 2.6e-04 A)
+   pw.x: 8 Sym. Ops., with inversion, found ( 4 have fractional translation); symmetry mismatch (A) C2z 7.1e-15, glide 1.4e-14, Mz 0.0e+00; max |P_x|,|P_z| 1.01e-04 C/m^2
+   R0b (r0b_1.json): converged, 2 probes; offset change by probe +1.20e-06, +2.05e-06 A; curvatures 12.2, 12.6 eV/A^2; solve converged in 2 probes (last change 8.5e-07 A) -> PASS
+   R0 checks:
+    converged: PASS
+    every atom near its ideal site at every step, A (amendment 2: catches frame or image errors): 0.072 <= 0.5 -> PASS
+    offset stable (last two steps, A): 3e-06 <= 0.0001 -> PASS
+    domains saturated (rel.): 0.00429 <= 0.01 -> PASS
+    symmetry C2z kept, A (pw.x enforces it): 7.11e-15 <= 1e-05 -> PASS
+    symmetry glide kept, A (pw.x enforces it): 1.42e-14 <= 1e-05 -> PASS
+    symmetry Mz kept, A (pw.x enforces it): 0 <= 1e-05 -> PASS
+    R0b: offset change still to come (conjugate-gradient solve), A (amendment 2): 2.05e-06 <= 0.0001 -> PASS
+    same DFT setup as the dense frames: PASS
+   R0 -> VALID
+READING R1: Delta_E (AO 6+6) +0.1048 V, 0.94 x the prediction +0.1121 V (null 0) -> NONLINEAR COUPLING CONFIRMED
+READING R1q: +0.1048 V against +0.0953 to +0.1289 V -> AGREES WITH THE BULK PREDICTION
+READING R5 (reported): f44_eff (AO 6+6) -0.6520 V against Ref. DS22's AO wall -0.676 V (unit weights): difference +0.0240 V; offset 0.02957 A (predicted 0.02935, null 0.03444 A)
+wrote /scratch/marani/perovskite-twist/22_flexo/ox/KNO/wall/AO6/wall_readings_0.json
+== 11-28 10:51 p2 wall KNO AO6 job done; results in /scratch/marani/perovskite-twist/results/2026-11-26_ox/KNO/wall_AO6_53971
+== /scratch/marani/perovskite-twist/22_flexo/ox/PTO/wall/AO6/job_53970.log
+   relax.in: trust_radius_min = 1.0d-7 bohr added
+== 11-27 14:08 pw.x -i relax.in > relax.out.1
+   pw.x estimates 24.10 GB in total (requested 48 GB); number of k points=    25; 8 Sym. Ops., with inversion, found ( 4 have fractional translation)
+== 11-28 14:44 pw.x exit 0; 57 SCF cycles in this piece; PWSCF        :     23h36m CPU   1d 0h35m WALL
+   converged: bfgs converged in  57 scf cycles and  56 bfgs steps
+   wavefunction files removed (positions, density and history kept)
+   R0b AO6 relax.out.1: reference SCF at the converged structure
+== 11-28 14:44 pw.x -i r0b_1_ref.in > r0b_1_ref.out (R0b, amendment 2)
+== 11-28 15:24 pw.x exit 0; PWSCF        :  38m17.01s CPU  39m42.96s WALL
+   R0b AO6 relax.out.1: probe 1 (max displacement 2e-04 A); offset change so far - A
+== 11-28 15:24 pw.x -i r0b_1_p1.in > r0b_1_p1.out (R0b, amendment 2)
+== 11-28 16:06 pw.x exit 0; PWSCF        :  40m22.62s CPU  42m 6.13s WALL
+   R0b AO6 relax.out.1: probe 2 (max displacement 2e-04 A); offset change so far -4.32e-06 A
+== 11-28 16:06 pw.x -i r0b_1_p2.in > r0b_1_p2.out (R0b, amendment 2)
+== 11-28 16:46 pw.x exit 0; PWSCF        :  38m24.40s CPU  40m 1.83s WALL
+   R0b AO6 relax.out.1: offset change still to come -1.38e-05 A (limit 1e-04) by probe: -4.32e-06, -1.38e-05; curvatures 8.91, 1.24 eV/A^2; largest atom move 7.35e-06 A; solve converged in 2 probes (last change 9.5e-06 A) -> PASS
+   R0b of relax.out.1: PASS
+# PROVENANCE {"date": "2026-11-28T16:46:16", "host": "node2.sscu.iisc.ac.in", "script": "/scratch/marani/perovskite-twist/22_flexo/ox/ox_wall.py", "script_md5": "7f0fa964832f", "argv": "--mat PTO analyze --run /scratch/marani/perovskite-twist/22_flexo/ox/PTO/wall/AO6 --constants /scratch/marani/perovskite-twist/22_flexo/ox/PTO/wall_constants.json --frame-out /scratch/marani/perovskite-twist/22_flexo/ox/PTO/frames/N08_Z0_g+1.30e-03/scf.out", "model": null, "model_md5": null, "pbs_job": "53970.cml.sscu.iisc.ac.in", "mat": "PTO", "constants_md5": "4bef39a77648", "amendment_md5": ["8ec9494afc68", "26d6c767fcbe", "9f70a38ebedc"]}
+PbTiO3 AO 6+6 wall, a = 3.879 A; bulk prediction frozen 2026-11-27 06:56:05: Delta_E +0.1816 V (band +0.1544 to +0.2089), f44 -0.3951 V (null -0.5767); amendments 1-3 of test E in force
+== AO6: 56 ionic steps in 1 piece(s), converged True, max |F| 4.39e-05 eV/A
+   offset +0.041362 A (last steps +0.041353, +0.041374, +0.041352, +0.041362); P0 0.5596 C/m^2; f_eff -0.3946 V; f_dom -1.1562 V (N=8 -1.0690); Delta_E +0.1836 V; soft-mode baseline +0.2031 V
+   mass weights: f_eff -2.6202 V, bookkeeping -2.6181 V; domain pattern [0.1719, 0.07708, -0.09984, -0.04883, -0.10031] (spread 9.7e-04 A)
+   pw.x: 8 Sym. Ops., with inversion, found ( 4 have fractional translation); symmetry mismatch (A) C2z 7.1e-15, glide 7.1e-15, Mz 0.0e+00; max |P_x|,|P_z| 1.67e-03 C/m^2
+   R0b (r0b_1.json): converged, 2 probes; offset change by probe -4.32e-06, -1.38e-05 A; curvatures 8.91, 1.24 eV/A^2; solve converged in 2 probes (last change 9.5e-06 A) -> PASS
+   R0 checks:
+    converged: PASS
+    every atom near its ideal site at every step, A (amendment 2: catches frame or image errors): 0.193 <= 0.5 -> PASS
+    offset stable (last two steps, A): 1.02e-05 <= 0.0001 -> PASS
+    domains saturated (rel.): 0.0059 <= 0.01 -> PASS
+    symmetry C2z kept, A (pw.x enforces it): 7.11e-15 <= 1e-05 -> PASS
+    symmetry glide kept, A (pw.x enforces it): 7.12e-15 <= 1e-05 -> PASS
+    symmetry Mz kept, A (pw.x enforces it): 0 <= 1e-05 -> PASS
+    R0b: offset change still to come (conjugate-gradient solve), A (amendment 2): 1.38e-05 <= 0.0001 -> PASS
+    same DFT setup as the dense frames: PASS
+   R0 -> VALID
+READING R1: Delta_E (AO 6+6) +0.1836 V, 1.01 x the prediction +0.1816 V (null 0) -> NONLINEAR COUPLING CONFIRMED
+READING R1q: +0.1836 V against +0.1544 to +0.2089 V -> AGREES WITH THE BULK PREDICTION
+READING R5 (reported): f44_eff (AO 6+6) -0.3946 V against Ref. DS22's AO wall -0.395 V (unit weights): difference +0.0004 V; offset 0.04136 A (predicted 0.04128, null 0.06026 A)
+wrote /scratch/marani/perovskite-twist/22_flexo/ox/PTO/wall/AO6/wall_readings_0.json
+== 11-28 16:46 p2 wall PTO AO6 job done; results in /scratch/marani/perovskite-twist/results/2026-11-26_ox/PTO/wall_AO6_53970
+(base) [marani@cml prot]$ 

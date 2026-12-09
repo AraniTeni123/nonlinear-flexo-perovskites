@@ -1,0 +1,52 @@
+AO8nosym (test E Ising check, job 53834 on node1): readings of the sideways polarization while the run is going.
+Kept here so the data and the decisions are on record before the run is archived. Sideways components only (P_x, P_z);
+nothing along y (the per-wall offsets stay blinded until the freeze).
+
+Classification rule, fixed 25 Nov 2026 ~22:51 IST, before the reader was first run:
+  DOMAINS ROTATING  in >= 4 of the 6 domain-centre cells (3-5, 11-13) the force pushes the larger sideways component
+                    further, and the largest domain-centre value is at least half the largest value within 1.5 cells
+                    of a wall.
+  WALL-LOCALISED    the near-wall maximum is at least 3x the domain-centre maximum, and >= 4 of the 6 domain-centre
+                    cells are pushed back.
+  MIXED             anything else: the run continues and is read again after (at least) two more steps.
+
+Reading 1, recorded 25 Nov 22:57 IST (10 SCF; positions of force block 10; reader wallE_nosym_side.awk md5 1e8b4229...):
+  energy minus the first SCF, steps 7-10, Ry: -1.9e-04 -2.1e-04 -2.4e-04 -2.9e-04 (first SCF was +1.6e-4 above the
+  symmetric wall); total force, steps 7-10, Ry/Bohr: 0.003825 0.005127 0.007106 0.010184
+  cell         0      1      2      3      4      5      6      7      8      9     10     11     12     13     14     15
+  P_x       4.83   5.55   5.48   4.84   4.18   5.55   5.14   6.51   5.47   6.31   4.78   5.62   5.66   4.91   5.37   5.51
+  P_z     -14.28 -18.80 -13.08  -4.11   2.03  -1.01  -9.85  -1.60   3.34  -2.82  -1.30   0.70  -5.48  -7.71  -3.84  -7.72
+  grows       ++     ++     ++     ++     +-     ++     ++     -+     ++     -+     ++     ++     ++     ++     ++     ++
+  (% of P_s = 0.277 C/m2; x z: + = the force pushes that component further)
+  near walls max 18.80 % (cell 1, P_z); domain centres max 7.71 % (cell 13, P_z)
+  Rule: domain-centre cells pushed further 6 of 6 (>= 4: yes); 7.71 >= 18.80/2 = 9.40: no -> not DOMAINS ROTATING.
+        18.80 >= 3 x 7.71 = 23.1: no; domain cells pushed back 0 of 6 -> not WALL-LOCALISED.  READING 1: MIXED.
+  Observation (not a reading): P_x is a uniform tilt, 4.2-6.5 % in all 16 cells, same sign, pushed further in 14 of 16
+  (the only P_x profile without bound charge, so a bulk mode of both domains; alone it puts every wall cell above the
+  0.02 P_s bar of R0). P_z is irregular: -13 to -19 % in cells 0-2 next to the wall at cell 0, 3.3 % at the wall at
+  cell 8, -10 to +2 % in the domains (P_z varying along x carries no bound charge, so layers can grow separately).
+
+Added 25 Nov 23:02 IST, before reading 2 (forward only; reading 1 stands as MIXED):
+  reading 2 with the same rule, at the first check after step 12 (due about 00:50 IST);
+  DOMAINS ROTATING -> stop the run and archive it; WALL-LOCALISED -> let it finish, the Ising check then stands as a
+  wall result; MIXED again -> stop and archive (with the domain cells pushed further, WALL-LOCALISED cannot be reached).
+  Lesson: the rule took one maximum over both components, so a uniform tilt and a local patch could not be told apart;
+  separate the uniform part from the local part before comparing walls and domains (applied from the next design on,
+  not to reading 2).
+
+Look at step 11 (recorded 25 Nov 23:03 IST; NOT reading 2, which is fixed for the first check after step 12):
+  energy minus the first SCF, steps 8-11, Ry: -2.1e-04 -2.4e-04 -2.9e-04 -3.5e-04; total force steps 8-11:
+  0.005127 0.007106 0.010184 0.014816 Ry/Bohr
+  cell         0      1      2      3      4      5      6      7      8      9     10     11     12     13     14     15
+  P_x       6.81   7.93   7.77   6.85   5.96   7.96   7.21   9.34   7.69   8.92   6.76   8.10   7.93   7.00   7.76   7.75
+  P_z     -20.21 -26.65 -18.36  -5.92   2.88  -1.54 -13.83  -2.25   4.61  -3.87  -1.88   0.92  -7.76 -10.80  -5.62 -11.03
+  grows       ++     ++     ++     ++     +-     ++     ++     -+     ++     -+     ++     ++     ++     ++     ++     ++
+  near walls max 26.65 % (cell 1, P_z); domain centres max 10.80 % (cell 13, P_z); ratio 2.47 (step 10: 2.44)
+  Observation: one factor, 1.416, fits all 32 values of step 10 -> 11 to within 0.18 % of P_s (the 28 values above 2 %:
+  1.417 +- 0.019); total force x1.455. The values grew by the same factor where the force points back (P_x cells 7, 9;
+  P_z cell 4), so the optimizer is stretching one fixed pattern along its own search direction (linear regime: force
+  grows like the displacement). Per-cell growth here says nothing about where the instability is strongest; the force
+  signs do (domain-centre cells pushed further: 6 of 6). The P_z patch near the wall at cell 0 is part of this fixed
+  pattern (set by the start kicks and the first steps), not a patch outgrowing the domains.
+  Timing: the job started 08:20 IST (Elap 14:43 at 23:03); step 11 came between 22:56 and 23:03; at ~78 min per step,
+  step 12 is due about 00:15-00:25 (the 00:50 given at 23:02 was wrong).

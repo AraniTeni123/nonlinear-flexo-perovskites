@@ -1,0 +1,19 @@
+Bulk worker 53993 (p2x_wk1, node3): CHECK and READING lines of its two low-P tasks (first lowP:KNO, then lowP:PTO), LDA at
+Ref. DS22's clamped cubic cells. Output of
+  grep -E "READING|CHECK|STOP|ERROR" /scratch/marani/perovskite-twist/22_flexo/ox/p2_worker_53993.log
+(recorded 02:47 IST 28 Nov 2026). Full outputs are kept by the job on the cluster (results/2026-11-26_ox/MAT/lowP_53993).
+
+   CHECK G1: bulk: 24 of 24 frames finished; couplings on 4 of 4 backgrounds; largest difference from bulk_results.json 0.0e+00 V -> PASS
+   CHECK G1x: low P: 12 of 12 frames finished; backgrounds X012, X025, X037 at x = 0.12, 0.25, 0.37 converged and at their x: True -> PASS
+   READING L1: the four-background fit +0.6719 x^2 -0.1219 x^4 against the low-P data: x 0.12 +0.0098 (fit +0.0097), x 0.25 +0.0423 (fit +0.0415), x 0.37 +0.0910 (fit +0.0897); largest difference 0.0013 V = 0.23% of Delta f_e(P0) +0.5503 V -> TWO-TERM FORM HOLDS AT LOW P
+   READING L2: seven-background fit +0.6738 x^2 -0.1239 x^4 (largest residual 0.0013 V) against the four-background +0.6719 x^2 -0.1219 x^4: c2/a2 - 1 = +0.28% -> QUADRATIC COEFFICIENT ROBUST
+   READING L3: Delta_nl at the P0 of Ref. DS22 (x = 0.942), seven backgrounds, BaTiO3's method: 0.0889 (N = 8) to 0.1010 V (long wavelength) against their 0.12 (unit) and 0.125 V (mass), within 12% -> BELOW THEIR WALLS; three-point value of RB2 0.0888 to 0.1009 V (change +0.03%); share of their deviation 71%-84%
+   READING L4: f2 = c2/P0^2 = 14.22 V m^4 C^-2, f4 = c4/P0^4 = -55.14 V m^8 C^-4 (seven backgrounds, N = 8) against BaTiO3's 13.89 and -58.16: f2 ratio 1.024 -> SAME QUADRATIC COEFFICIENT AS BaTiO3
+   READING L5 (reported): seven-background wall prediction Delta_E7 +0.1121 V against the frozen +0.1121 V (+0.03%); the walls stay read against the frozen prediction
+   CHECK G1: bulk: 24 of 24 frames finished; couplings on 4 of 4 backgrounds; largest difference from bulk_results.json 0.0e+00 V -> PASS
+   CHECK G1x: low P: 12 of 12 frames finished; backgrounds X012, X025, X037 at x = 0.12, 0.25, 0.37 converged and at their x: True -> PASS
+   READING L1: the four-background fit +1.3144 x^2 -0.3862 x^4 against the low-P data: x 0.12 +0.0211 (fit +0.0188), x 0.25 +0.0881 (fit +0.0806), x 0.37 +0.1833 (fit +0.1727); largest difference 0.0106 V = 1.14% of Delta f_e(P0) +0.9298 V -> TWO-TERM FORM HOLDS AT LOW P
+   READING L2: seven-background fit +1.3305 x^2 -0.4035 x^4 (largest residual 0.0106 V) against the four-background +1.3144 x^2 -0.3862 x^4: c2/a2 - 1 = +1.22% -> QUADRATIC COEFFICIENT ROBUST
+   READING L3: Delta_nl at the P0 of Ref. DS22 (x = 1.036, beyond the last background), seven backgrounds, BaTiO3's method: 0.1790 (N = 8) to 0.1928 V (long wavelength) against their 0.231 (unit) and 0.235 V (mass), within 12% -> BELOW THEIR WALLS; three-point value of RB2 0.1785 to 0.1923 V (change +0.28%); share of their deviation 76%-83%
+   READING L4: f2 = c2/P0^2 = 4.28 V m^4 C^-2, f4 = c4/P0^4 = -4.17 V m^8 C^-4 (seven backgrounds, N = 8) against BaTiO3's 13.89 and -58.16: f2 ratio 0.308 -> SMALLER THAN BaTiO3
+   READING L5 (reported): seven-background wall prediction Delta_E7 +0.1822 V against the frozen +0.1816 V (+0.33%); the walls stay read against the frozen prediction

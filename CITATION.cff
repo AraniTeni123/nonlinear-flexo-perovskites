@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or these data, please cite the paper (reference to be added when the preprint is posted)."
+title: "Polarization-dependent flexoelectric coupling in ferroelectric perovskites: code, registration records and results"
+type: software
+authors:
+  - family-names: Mahapatra
+    given-names: Arani
+    affiliation: "Indian Institute of Science, Bengaluru"
+  # further authors to be added
+license: MIT
+repository-code: "https://github.com/AraniTeni123/nonlinear-flexo-perovskites"
+keywords:
+  - flexoelectricity
+  - ferroelectric domain walls
+  - perovskite oxides
+  - density-functional theory

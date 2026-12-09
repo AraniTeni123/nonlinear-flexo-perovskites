@@ -1,0 +1,28 @@
+PbTiO3 PBEsol main-cell walls AO8 + BO8: certification and the first common reading. Cluster output recorded 13:23 IST 5 Dec 2026, verbatim below (read_0.json written 12:57 IST 5 Dec; job log of BO8, chain 54168).
+
+(base) [marani@cml ~]$ P=/scratch/marani/perovskite-twist/22_flexo/prot; ls -l --time-style=+%a_%H:%M $P/PTO_PBEsol_main/wall/read_*.json 2>/dev/null; grep -a -h -E "R0b|READING|WALL READINGS|wrote|Error|Traceback" $(ls -t $P/PTO_PBEsol_main/wall/BO8/job_*.log | head -n 1) | tail -n 30
+-rw-rw-r-- 1 marani marani 11028 Sat_12:57 /scratch/marani/perovskite-twist/22_flexo/prot/PTO_PBEsol_main/wall/read_0.json
+   wrote relax_restart_2.in from relax_recentre_1.in: restart_mode 'restart', trust_radius_min 1.0d-7, max_seconds 251994
+   R0b BO8 relax.out.2: reference SCF at the converged structure
+== 12-05 08:35 pw.x -i r0b_2_ref.in > r0b_2_ref.out (R0b, amendment 2)
+   R0b BO8 relax.out.2: probe 1 (max displacement 2e-04 A); offset change so far - A
+== 12-05 10:01 pw.x -i r0b_2_p1.in > r0b_2_p1.out (R0b, amendment 2)
+   R0b BO8 relax.out.2: probe 2 (max displacement 2e-04 A); offset change so far +1.64e-05 A
+== 12-05 11:27 pw.x -i r0b_2_p2.in > r0b_2_p2.out (R0b, amendment 2)
+   R0b BO8 relax.out.2: offset change still to come +2.39e-05 A (limit 1e-04) by probe: +1.64e-05, +2.39e-05; curvatures 3.92, 5.51 eV/A^2; largest atom move 1.72e-05 A; solve converged in 2 probes (last change 7.5e-06 A) -> PASS
+   R0b of relax.out.2: PASS
+READING (common) R1: Delta_E (mean AO8, BO8) +0.1921 V (prediction +0.193, null 0) -> NONLINEAR COUPLING CONFIRMED
+READING (common) R1q: +0.1921 V -> AGREES WITH THE MEASURED COUPLING
+READING (common) R4: |f_eff(AO8) - f_eff(BO8)| 0.0149 V <= 0.01 -> FAIL
+READING (common) R3 AO: WAITING
+READING (common) R3 BO: WAITING
+READING (common) R5 (reported, AO8): f_eff -0.3753 V against Ref. DS22's AO wall -0.395 V; offset 0.04390 A (predicted 0.04295, null 0.06549 A)
+READING (common) R5 (reported, BO8): f_eff -0.3603 V against Ref. DS22's BO2 wall -0.400 V; offset 0.04217 A (predicted 0.04295, null 0.06549 A)
+READING (common) PR7 (reported): -C44 lambda(P0) bulk P0 pattern -2.1549 V; walls' domains AO8 -2.1578, BO8 -2.1588 V; largest difference 0.0039 V
+READING (common) steps (reported, AO8): Pb +0.4155, Ti +0.2153 A; with the null offset +0.4371, +0.2369 A; shortfall +0.0216 A
+READING (common) steps (reported, BO8): Pb +0.4141, Ti +0.2136 A; with the null offset +0.4374, +0.2369 A; shortfall +0.0233 A
+LDA WALL AO6 at Ref. DS22's cell (27 Nov registration): READING R1: Delta_E (AO 6+6) +0.1836 V, 1.01 x the prediction +0.1816 V (null 0) -> NONLINEAR COUPLING CONFIRMED | READING R1q: +0.1836 V against +0.1544 to +0.2089 V -> AGREES WITH THE BULK PREDICTION | READING R5 (reported): f44_eff (AO 6+6) -0.3946 V against Ref. DS22's AO wall -0.395 V (unit weights): difference +0.0004 V; offset 0.04136 A (predicted 0.04128, null 0.06026 A) | f_eff -0.3946 V against Ref. DS22's AO wall -0.395 V
+LDA WALL AO8 at Ref. DS22's cell (27 Nov registration): READING R1 (AO8): Delta_E (AO 8+8) +0.1815 V, 1.00 x the prediction +0.1816 V (null 0) -> NONLINEAR COUPLING CONFIRMED | READING R1q (AO8): +0.1815 V against +0.1544 to +0.2089 V -> AGREES WITH THE BULK PREDICTION | READING R5 (reported, AO8): f44_eff (AO 8+8) -0.3945 V against Ref. DS22's AO wall -0.395 V (unit weights): difference +0.0005 V; offset 0.04129 A (predicted 0.04128, null 0.06026 A) | f_eff -0.3945 V against Ref. DS22's AO wall -0.395 V
+LDA WALL BO8 at Ref. DS22's cell (27 Nov registration): READING R1/R1q/R5 (BO8): WAITING (not converged)
+wrote /scratch/marani/perovskite-twist/22_flexo/prot/PTO_PBEsol_main/wall/read_0.json
+(base) [marani@cml ~]$

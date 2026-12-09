@@ -1,0 +1,15 @@
+{
+ "name": "R1m amendment 2 (degenerate low threshold; route): registered rule",
+ "written": "2026-12-02 21:19:11 IST, from the clock: before the frozen threshold parts (pred_min, null_max at 0.05 and 0.15) of any cell have been read for R1m, and before any 8+8 PBEsol wall of KNbO3, PbTiO3 or CaTiO3 has a reading",
+ "amends": "modulus_readings.json 'R1m' (01:30 IST 2 Dec 2026) and its amendment 1 (01:41 IST); everything else unchanged",
+ "why": "KNbO3's b_m is exactly the 5% floor and PbTiO3's (6.1%) is close to it. The registered low threshold lo = rnd((n(0.05) + n(b_m))/2) then collapses onto n(0.05), the null band's top at 5%, and the strict DISCRIMINATING condition n(0.05) < lo depends only on rounding to the grid (found 11:35 IST 2 Dec, ledger).",
+ "rule": {
+  "notation": "n(b) = null_max(b), p(b) = pred_min(b) of wall_common.thresholds (mirrored frame s for a negative prediction), g = the frozen grid, rnd = wall_common.rnd",
+  "hi_m": "rnd((n(b_m) + p(b_m)) / 2, g): as registered",
+  "lo_m": "max(rnd((n(0.05) + n(b_m)) / 2, g), n_plus), n_plus = the smallest multiple of g strictly above n(0.05): identical to the registered value whenever the rounded midpoint already lies above n(0.05)",
+  "discriminating": "n(b_m) < hi_m < p(b_m) and n(0.05) < lo_m < p(0.05) and lo_m < hi_m",
+  "verdict": "as R1: Delta_E >= hi_m (mirrored) CONFIRMED, <= lo_m NO NONLINEAR COUPLING, otherwise INCONCLUSIVE; printed next to R1, which stays primary"
+ },
+ "route": "n(b) and p(b) are linear in b (the max or min of the walls' Delta_E rows plus or minus b |f_eff|), so their values at b_m follow exactly from the frozen values at 0.05 and 0.15 in <cell>/wall/wall_pred.json: X(b_m) = X(0.05) + (b_m - 0.05) (X(0.15) - X(0.05)) / 0.10. R1m's thresholds are computed off the cluster with wall_common's own grid and rnd, from a verbatim paste of the frozen file and of b_m in prot_results.json, and recorded in the ledger before that material's first 8+8 PBEsol wall is read; each wall's R1m verdict is its printed Delta_E against them. No cluster code changes (the planned R1m package is not needed); running jobs are not touched.",
+ "unchanged": "R1, R1q, R3-R5 and every frozen threshold; b_m and its rule; CM1-CM3; R1m not used if CM1 fails or b_m >= 0.15"
+}

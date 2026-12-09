@@ -1,0 +1,21 @@
+# Quantum ESPRESSO outputs, restart and wavefunction data: these go to the Materials Cloud Archive, not to git
+*.out
+relax.out*
+scf.out*
+out/
+*.save/
+*.wfc*
+*.dat
+*.upf
+*.UPF
+# archives and local stages
+*.tgz
+*.tar
+*.gz
+*.zip
+repo_stage_*/
+# Python and editor files
+__pycache__/
+*.pyc
+.DS_Store
+*~

@@ -1,0 +1,42 @@
+(base) [marani@cml prot]$ tail -n 40 /scratch/marani/perovskite-twist/22_flexo/ox/p2_worker_53993.log
+   == 11-28 02:29 low-P frames: 0 left
+   CHECK G1: bulk: 24 of 24 frames finished; couplings on 4 of 4 backgrounds; largest difference from bulk_results.json 0.0e+00 V -> PASS
+   CHECK G1x: low P: 12 of 12 frames finished; backgrounds X012, X025, X037 at x = 0.12, 0.25, 0.37 converged and at their x: True -> PASS
+   READING L1: the four-background fit +1.3144 x^2 -0.3862 x^4 against the low-P data: x 0.12 +0.0211 (fit +0.0188), x 0.25 +0.0881 (fit +0.0806), x 0.37 +0.1833 (fit +0.1727); largest difference 0.0106 V = 1.14% of Delta f_e(P0) +0.9298 V -> TWO-TERM FORM HOLDS AT LOW P
+   READING L2: seven-background fit +1.3305 x^2 -0.4035 x^4 (largest residual 0.0106 V) against the four-background +1.3144 x^2 -0.3862 x^4: c2/a2 - 1 = +1.22% -> QUADRATIC COEFFICIENT ROBUST
+   READING L3: Delta_nl at the P0 of Ref. DS22 (x = 1.036, beyond the last background), seven backgrounds, BaTiO3's method: 0.1790 (N = 8) to 0.1928 V (long wavelength) against their 0.231 (unit) and 0.235 V (mass), within 12% -> BELOW THEIR WALLS; three-point value of RB2 0.1785 to 0.1923 V (change +0.28%); share of their deviation 76%-83%
+   READING L4: f2 = c2/P0^2 = 4.28 V m^4 C^-2, f4 = c4/P0^4 = -4.17 V m^8 C^-4 (seven backgrounds, N = 8) against BaTiO3's 13.89 and -58.16: f2 ratio 0.308 -> SMALLER THAN BaTiO3
+   READING L5 (reported): seven-background wall prediction Delta_E7 +0.1822 V against the frozen +0.1816 V (+0.33%); the walls stay read against the frozen prediction
+== 11-28 02:29 task lowP:PTO done
+== 11-28 02:29 task hiP:KNO: p2_hiP.pbs with MAT=KNO (all its output in /scratch/marani/perovskite-twist/22_flexo/ox/p2_worker_53993_hiP_KNO.txt; its log in ox/KNO)
+   == 11-28 02:38 KNO X120 (x = 1.2) relaxed
+   == 11-28 02:44 KNO X140 (x = 1.4) relaxed
+   == 11-28 02:53 KNO X160 (x = 1.6) relaxed
+   == 11-28 05:03 extension frames: 0 left
+   CHECK G1: bulk: 24 of 24 frames finished; couplings on 4 of 4 backgrounds; largest difference from bulk_results.json 0.0e+00 V -> PASS
+   CHECK G1x: extension: 12 of 12 frames finished; backgrounds X120, X140, X160 at x = 1.2, 1.4, 1.6 converged and at their x: True -> PASS
+   CHECK G2: Liang et al. 2009, KNbO3 (tetragonal coefficients): first-order Tc 435.01 C (435.0 +- 0.5), P at Tc 0.2626 (0.263 +- 0.003), P_s(225 C) 0.3364 C/m^2 (0.336 +- 0.003) -> PASS
+   CHECK G3: abs mapping x = 1.206 (Tc) to 1.545 (225 C) against the computed backgrounds up to 1.600 -> COVERED
+   READING XT1 (KNO, unit weights, abs mapping, 4 variants, window 225.0-435.0 C): T* none against the first-order Tc 435.0 C; ft N = 8: keeps the paraelectric sign; ft long: keeps the paraelectric sign; fe N = 8: keeps the paraelectric sign; fe long: keeps the paraelectric sign -> NO SIGN CHANGE IN THE WINDOW
+   READING XT2 (KNO, reported, rel mapping x = P_s(T)/P_s(225 C)): ft N = 8: keeps the paraelectric sign; ft long: keeps the paraelectric sign; fe N = 8: keeps the paraelectric sign; fe long: keeps the paraelectric sign
+   READING XT3 (KNO, fixed pattern, N = 8): the coupling jumps at Tc by Delta f_e(P_c = 0.263 C/m^2, x = 1.206) +0.7376 V unit, +0.7255 V mass (r = 1.6%; long wavelength +0.8380 V unit) -> CONVENTION-FREE TO 5%
+   READING XT4 (KNO, sign change in mass weights, seven backgrounds): none; smallest |f| 2.676 V -> T* IS A UNIT-WEIGHT STATEMENT
+   READING XT5 (KNO, reported): Delta f_e(P0) from the seven-background fit +0.5515 V against the bulk's own +0.5503 V (difference +0.0012 V)
+== 11-28 05:03 task hiP:KNO done
+== 11-28 05:03 task hiP:PTO: p2_hiP.pbs with MAT=PTO (all its output in /scratch/marani/perovskite-twist/22_flexo/ox/p2_worker_53993_hiP_PTO.txt; its log in ox/PTO)
+   == 11-28 05:11 PTO X115 (x = 1.15) relaxed
+   == 11-28 05:20 PTO X130 (x = 1.3) relaxed
+   == 11-28 05:30 PTO X145 (x = 1.45) relaxed
+   == 11-28 08:03 extension frames: 0 left
+   CHECK G1: bulk: 24 of 24 frames finished; couplings on 4 of 4 backgrounds; largest difference from bulk_results.json 0.0e+00 V -> PASS
+   CHECK G1x: extension: 12 of 12 frames finished; backgrounds X115, X130, X145 at x = 1.15, 1.3, 1.45 converged and at their x: True -> PASS
+   CHECK G2: Haun et al. 1987, PbTiO3: first-order Tc 492.48 C (492.5 +- 0.5), P at Tc 0.3747 (0.375 +- 0.003), P_s(25 C) 0.7570 C/m^2 (0.757 +- 0.002) -> PASS
+   CHECK G3: abs mapping x = 0.673 (Tc) to 1.357 (25 C) against the computed backgrounds up to 1.450 -> COVERED
+   READING XT1 (PTO, unit weights, abs mapping, 4 variants, window 25.0-492.4 C): T* 282.8 to 299.3 C against the first-order Tc 492.5 C; ft N = 8: crosses; ft long: crosses; fe N = 8: crosses; fe long: crosses -> SIGN CHANGE INSIDE THE WINDOW IN EVERY VARIANT
+   READING XT2 (PTO, reported, rel mapping x = P_s(T)/P_s(25 C)): ft N = 8: keeps the paraelectric sign; ft long: keeps the paraelectric sign; fe N = 8: keeps the paraelectric sign; fe long: keeps the paraelectric sign
+   READING XT3 (PTO, fixed pattern, N = 8): the coupling jumps at Tc by Delta f_e(P_c = 0.375 C/m^2, x = 0.672) +0.5102 V unit, +0.4876 V mass (r = 4.4%; long wavelength +0.5498 V unit) -> CONVENTION-FREE TO 5%
+   READING XT4 (PTO, sign change in mass weights, seven backgrounds): none; smallest |f| 3.080 V -> T* IS A UNIT-WEIGHT STATEMENT
+   READING XT5 (PTO, reported): Delta f_e(P0) from the seven-background fit +0.9359 V against the bulk's own +0.9298 V (difference +0.0062 V)
+== 11-28 08:03 task hiP:PTO done
+== 11-28 08:03 p2_worker job 53993 done; claims: hiP_KNO.done hiP_PTO.done lowP_KNO.done lowP_PTO.done 
+(base) [marani@cml prot]$ 

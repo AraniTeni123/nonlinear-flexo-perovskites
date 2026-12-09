@@ -1,0 +1,23 @@
+Strained PbTiO3 cell (PTO_PBEsol_fs): the frozen wall prediction (wall_pred.json written 2026-12-06 21:53:27 IST by wall_fs.py
+freeze at the start of its AO8 wall, chain job 54170), and the progress of the strained AO8 and KNbO3 AO6 walls. Cluster output
+recorded 12:34 IST 7 Dec 2026, transcribed verbatim below.
+
+(base) [marani@cml ~]$ P=/scratch/marani/perovskite-twist/22_flexo/prot; W=$P/PTO_PBEsol_fs/wall; ls -l --time-style=+%a_%H:%M $W/wall_pred.json; grep -a -E '^"written"' $W/wall_pred.json; sed -n '/^"report"/,/^\]/p' $W/wall_pred.json; grep -a -h "STRAINED WALL PREDICTION" $W/AO8/job_*.log; for r in PTO_PBEsol_fs/wall/AO8 KNO_PBEsol_main/wall/AO6; do o=$(ls -v $P/$r/relax.out.* 2>/dev/null); f=$(grep -h 'Total force' $o /dev/null | awk '{print $4}'); echo "== $r: $(echo $o | wc -w) outputs, $(echo "$f" | grep -c .) steps, last 3: $(echo "$f" | tail -n 3 | tr '\n' ' ')"; done
+-rw-rw-r-- 1 marani marani 82410 Sun_21:53 /scratch/marani/perovskite-twist/22_flexo/prot/PTO_PBEsol_fs/wall/wall_pred.json
+"written": "2026-12-06 21:53:27 IST",
+"report": [
+"PbTiO3 (PTO_PBEsol_fs): f_dom (domain pattern, long wave) -0.9603 V; soft mode -1.1043 V; widths 0.500, 0.700, 0.938, 1.250 a",
+"   constant (soft mode)  : sum rule f_eff -0.5522 V, Delta_E -0.0720 (all walls -0.0742 to -0.0667; 8+8 -0.0742 to -0.0709)",
+"   turning only          : sum rule f_eff -0.4802 V, Delta_E -0.0000 (all walls -0.0042 to +0.0073; 8+8 -0.0019 to +0.0015)",
+"   fixed mode            : sum rule f_eff -0.1907 V, Delta_E +0.2894 (all walls +0.2715 to +0.2920; 8+8 +0.2851 to +0.2895)",
+"   relaxed path          : sum rule f_eff -0.1830 V, Delta_E +0.2972 (all walls +0.2763 to +0.2995; 8+8 +0.2923 to +0.2972)",
+"   modulus +-5%: prediction >= +0.2671, null <= +0.0313; +-15%: >= +0.2488, <= +0.0793 V",
+"   offsets: predicted 0.03179 A, null 0.08341 A; finite size (6+6 vs 8+8, max) 0.0166 V; AO vs BO2 at 8+8 (max, model) 0.0016 V, Ref. DS22 0.0050 V",
+"THRESHOLDS (rules of wall_procedure.json, grid 0.01 V): R1 >= 0.16 V CONFIRMED, <= 0.06 V NO NONLINEAR COUPLING; R1q 0.267-0.327 V (prediction 0.297, half-width 0.03 from 0.0277); R3 0.03 V; R4 0.01 V; DISCRIMINATING"
+],
+STRAINED WALL PREDICTION (PTO_PBEsol_fs): FROZEN 2026-12-06 21:53:27 IST in /scratch/marani/perovskite-twist/22_flexo/prot/PTO_PBEsol_fs/wall (the strained walls are read against it)
+STRAINED WALL PREDICTION (PTO_PBEsol_fs): frozen 2026-12-06 21:53:27 IST (Delta_E +0.297 V); the data now give the same
+STRAINED WALL PREDICTION (PTO_PBEsol_fs): frozen 2026-12-06 21:53:27 IST (Delta_E +0.297 V); the data now give the same
+== PTO_PBEsol_fs/wall/AO8: 2 outputs, 13 steps, last 3: 0.002961 0.002405 0.002074 
+== KNO_PBEsol_main/wall/AO6: 1 outputs, 27 steps, last 3: 0.001191 0.001137 0.001091 
+(base) [marani@cml ~]$

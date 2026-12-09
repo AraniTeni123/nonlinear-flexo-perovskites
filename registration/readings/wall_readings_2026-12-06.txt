@@ -1,0 +1,46 @@
+KNbO3 PBEsol main-cell walls AO8 + BO8: per-wall numbers (KNbO3 read_0.json written 21:53 IST 6 Dec, BO8's job after its R0b PASS;
+R1/R1q/R4 WAITING for AO8's R0b), CaTiO3 AO8 converged and in R0b, CaTiO3 BO8 at step 43. Cluster output recorded 23:52 IST 6 Dec 2026, verbatim below (copied from the saved output file, md5 238c1ebe7a84).
+
+(base) [marani@cml ~]$ P=/scratch/marani/perovskite-twist/22_flexo/prot; ls -l --time-style=+%a_%H:%M $P/KNO_PBEsol_main/wall/read_*.json 2>/dev/null | awk '{print "reading file:", $6, $7}'; for r in KNO_PBEsol_main/wall/AO8 KNO_PBEsol_main/wall/BO8 CTO_PBEsol_main/wall/AO8 CTO_PBEsol_main/wall/BO8; do d=$P/$r; o=$(ls -v $d/relax.out.* 2>/dev/null); f=$(grep -h 'Total force' $o /dev/null | awk '{print $4}'); w=$(ls -t $d/relax.out.* 2>/dev/null | head -n 1); l=$(ls -t $d/job_*.log 2>/dev/null | head -n 1); echo "== $r: $(echo $o | wc -w) outputs, $(echo "$f" | grep -c .) steps, last 3: $(echo "$f" | tail -n 3 | tr '\n' ' '); steps 43-47: $(echo "$f" | awk 'NR>=43 && NR<=47 {printf "%d:%s ", NR, $1}'); bfgs converged $(grep -h 'bfgs converged' $o /dev/null | wc -l); DONE $([ -f $d/DONE ] && date -r $d/DONE +%a_%H:%M || echo no); written $([ -n "$w" ] && date -r $w +%a_%H:%M); log ${l##*/}"; p="R0b|STOP|Traceback|Error"; n=4; case $r in KNO*) p="$p|READING|WALL READINGS"; n=30;; esac; [ -n "$l" ] && grep -a -h -E "$p" $l | tail -n $n; done; (cd $P/chain && grep -a -c '^STOP' chain_54168.log chain_54169.log chain_54170.log chain_54171.log); qstat -u $USER -n -1 | grep -E '^[0-9]'
+reading file: Sun_21:53 /scratch/marani/perovskite-twist/22_flexo/prot/KNO_PBEsol_main/wall/read_0.json
+== KNO_PBEsol_main/wall/AO8: 1 outputs, 67 steps, last 3: 0.000013 0.000010 0.000007 ; steps 43-47: 43:0.000511 44:0.000494 45:0.000471 46:0.000387 47:0.000266 ; bfgs converged 1; DONE Sun_20:28; written Sun_20:28; log job_54169.log
+   R0b AO8 relax.out.1: reference SCF at the converged structure
+== 12-06 20:28 pw.x -i r0b_1_ref.in > r0b_1_ref.out (R0b, amendment 2)
+   R0b AO8 relax.out.1: probe 1 (max displacement 2e-04 A); offset change so far - A
+== 12-06 21:45 pw.x -i r0b_1_p1.in > r0b_1_p1.out (R0b, amendment 2)
+   R0b AO8 relax.out.1: probe 2 (max displacement 2e-04 A); offset change so far -3.25e-06 A
+== 12-06 23:06 pw.x -i r0b_1_p2.in > r0b_1_p2.out (R0b, amendment 2)
+== KNO_PBEsol_main/wall/BO8: 1 outputs, 63 steps, last 3: 0.000020 0.000013 0.000008 ; steps 43-47: 43:0.000403 44:0.000330 45:0.000301 46:0.000254 47:0.000183 ; bfgs converged 1; DONE Sun_17:51; written Sun_17:51; log job_54170.log
+   R0b BO8 relax.out.1: reference SCF at the converged structure
+== 12-06 17:51 pw.x -i r0b_1_ref.in > r0b_1_ref.out (R0b, amendment 2)
+   R0b BO8 relax.out.1: probe 1 (max displacement 2e-04 A); offset change so far - A
+== 12-06 19:05 pw.x -i r0b_1_p1.in > r0b_1_p1.out (R0b, amendment 2)
+   R0b BO8 relax.out.1: probe 2 (max displacement 2e-04 A); offset change so far -1.04e-05 A
+== 12-06 20:33 pw.x -i r0b_1_p2.in > r0b_1_p2.out (R0b, amendment 2)
+   R0b BO8 relax.out.1: offset change still to come -1.56e-05 A (limit 1e-04) by probe: -1.04e-05, -1.56e-05; curvatures 3.59, 6.21 eV/A^2; largest atom move 1.34e-05 A; solve converged in 2 probes (last change 5.1e-06 A) -> PASS
+   R0b of relax.out.1: PASS
+   AO8: converged True, R0 WAITING for R0b; offset +0.033823 A, P0 0.2814 C/m^2, f_eff -0.5646 V, f_dom -1.4544 V (N=8 -1.3542), Delta_E +0.1626 V
+      R0b: offset change still to come (conjugate-gradient solve), A (amendment 2): WAITING
+READING (common) R1/R1q: WAITING (needs AO8 and BO8 with R0 passed; or, by amendment 1, one passing and the other converged but failing R0)
+READING (common) R4: WAITING
+READING (common) R3 AO: WAITING
+READING (common) R3 BO: WAITING
+READING (common) R5 (reported, BO8): f_eff -0.5674 V against Ref. DS22's BO2 wall -0.670 V; offset 0.03399 A (predicted 0.03370, null 0.04349 A)
+READING (common) PR7 (reported): -C44 lambda(P0) bulk P0 pattern -1.1715 V; walls' domains BO8 -1.1718 V; largest difference 0.0004 V
+READING (common) steps (reported, BO8): K +0.0928, Nb +0.1807 A; with the null offset +0.1023, +0.1902 A; shortfall +0.0095 A
+LDA WALL AO6 at Ref. DS22's cell (27 Nov registration): READING R1: Delta_E (AO 6+6) +0.1048 V, 0.94 x the prediction +0.1121 V (null 0) -> NONLINEAR COUPLING CONFIRMED | READING R1q: +0.1048 V against +0.0953 to +0.1289 V -> AGREES WITH THE BULK PREDICTION | READING R5 (reported): f44_eff (AO 6+6) -0.6520 V against Ref. DS22's AO wall -0.676 V (unit weights): difference +0.0240 V; offset 0.02957 A (predicted 0.02935, null 0.03444 A) | f_eff -0.6520 V against Ref. DS22's AO wall -0.676 V
+== CTO_PBEsol_main/wall/AO8: 1 outputs, 74 steps, last 3: 0.000014 0.000011 0.000007 ; steps 43-47: 43:0.000808 44:0.000668 45:0.000703 46:0.000793 47:0.000866 ; bfgs converged 1; DONE Sun_20:17; written Sun_20:17; log job_54171.log
+   R0b AO8 relax.out.1: probe 1 (max displacement 2e-04 A); offset change so far - A
+== 12-06 21:19 pw.x -i r0b_1_p1.in > r0b_1_p1.out (R0b, amendment 2)
+   R0b AO8 relax.out.1: probe 2 (max displacement 2e-04 A); offset change so far +4.62e-06 A
+== 12-06 22:47 pw.x -i r0b_1_p2.in > r0b_1_p2.out (R0b, amendment 2)
+== CTO_PBEsol_main/wall/BO8: 1 outputs, 43 steps, last 3: 0.001127 0.001116 0.000874 ; steps 43-47: 43:0.000874 ; bfgs converged 0; DONE no; written Sun_23:48; log job_54168.log
+chain_54168.log:0
+chain_54169.log:0
+chain_54170.log:0
+chain_54171.log:0
+54168.cml.sscu* marani   workq    p3_ch1     253497   1  24   64gb 72:00 R 57:41 node2/0*24
+54169.cml.sscu* marani   workq    p3_ch2      68751   1  24   64gb 72:00 R 57:42 node3/0*24
+54170.cml.sscu* marani   workq    p3_ch3     11029*   1  24   64gb 72:00 R 57:41 node4/0*24
+54171.cml.sscu* marani   workq    p3_ch4     17250*   1  24   64gb 72:00 R 57:41 node5/0*24
+(base) [marani@cml ~]$ 
